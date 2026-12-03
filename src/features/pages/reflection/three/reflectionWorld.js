@@ -32,7 +32,7 @@ async function world() {
   // -------------------------------------------------------------- Setup --------------------------------------------------------------
 
   const canvas = document.getElementById('reflection-canvas')
-  const heroImgContainer = document.querySelector('.hero-img-container')
+  // const heroImgContainer = document.querySelector('.hero-img-container')
 
   // Scene
   const scene = new THREE.Scene()
@@ -193,8 +193,8 @@ async function world() {
     1
   )
   const planeGeometry = new THREE.PlaneGeometry(
-    heroImgContainer.clientWidth,
-    heroImgContainer.clientHeight,
+    canvas.clientWidth,
+    canvas.clientHeight,
     1,
     1
   )
@@ -230,10 +230,7 @@ async function world() {
       u_scroll: { value: UNIFORMS.u_scroll.value },
       u_scrollDistortion: { value: UNIFORMS.u_scrollDistortion.value },
       u_resolution: {
-        value: new THREE.Vector2(
-          heroImgContainer.clientWidth,
-          heroImgContainer.clientHeight
-        ),
+        value: new THREE.Vector2(canvas.clientWidth, canvas.clientHeight),
       },
     },
     transparent: true,
@@ -258,7 +255,7 @@ async function world() {
   plane.position.x =
     window.innerWidth / 2 -
     // 0.02 * window.innerWidth -
-    heroImgContainer.getBoundingClientRect().width / 2 -
+    canvas.getBoundingClientRect().width / 2 -
     0
   plane.position.y = -20
 
@@ -410,7 +407,7 @@ async function world() {
     plane.position.x =
       window.innerWidth / 2 -
       0.02 * window.innerWidth -
-      heroImgContainer.getBoundingClientRect().width / 2
+      canvas.getBoundingClientRect().width / 2
     plane.position.y = 0
 
     camera.aspect = resolution.x / resolution.y
