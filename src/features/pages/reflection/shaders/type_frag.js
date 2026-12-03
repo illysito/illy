@@ -203,7 +203,7 @@ void main()
 
   vec2 reflectionDistortionUV = vec2(uv.x, 0.996 * uv.y) + vec2(
     0.02 * sin(u_time) * distortion,
-    -0.005 * cos(u_time) * distortion
+    0.0 * cos(u_time) * distortion
   );
 
   vec2 initDistortionUV = vec2(uv.x, 0.996 * uv.y) + vec2(
@@ -219,7 +219,7 @@ void main()
   vec4 reflectionTexture = texture2D(u_reflection, reflectionDistortionUV);
 
   float a = mainTexture.a;
-  float b = reflectionTexture.a * 0.4 * n;
+  float b = reflectionTexture.a * 0.32 * n;
   
   float alpha = a + b * (1.0 - a);
   
