@@ -93,7 +93,7 @@ async function world() {
 
   const reflectionTexture = textureLoader.load(
     githubToJsDelivr(
-      'https://github.com/illysito/serenada/blob/20afcbe765626eab67b165c4bfd665f266356c01/textures/tranquilaReflection2.png'
+      'https://github.com/illysito/serenada/blob/38a92d309946261a9a48bf1e81c975900aa3fecc/textures/tranquilaReflection3.png'
     )
   )
 
