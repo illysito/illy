@@ -174,7 +174,7 @@ void main()
   ///
 
 
-  float freq = 3.2;
+  float freq = 4.2;
 
   float n = texture2D(
       u_perlin,
@@ -189,7 +189,7 @@ void main()
 
   noise = noise * 0.5 + 0.5;
 
-  float distortion = mix(0.3, 0.8, noise);
+  float distortion = mix(0.2, 0.4, noise);
   float initDistortion = u_distFactor;
 
 
@@ -202,7 +202,7 @@ void main()
   );
 
   vec2 reflectionDistortionUV = vec2(uv.x, 0.996 * uv.y) + vec2(
-    0.024 * sin(u_time) * distortion,
+    0.02 * sin(u_time) * distortion,
     -0.005 * cos(u_time) * distortion
   );
 
