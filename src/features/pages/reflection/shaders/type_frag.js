@@ -173,6 +173,7 @@ void main()
 
   ///
 
+  
   float freq = 8.0;
 
   float n = texture2D(
@@ -224,7 +225,7 @@ void main()
   vec4 reflectionTexture = texture2D(u_reflection, distortionUV);
 
   
-  gl_FragColor = reflectionTexture;
+  gl_FragColor = mainTexture;
 }
 `
 export default typeFragment
