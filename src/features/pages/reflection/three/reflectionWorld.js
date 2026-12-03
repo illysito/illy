@@ -330,7 +330,7 @@ async function world() {
   //   const delay = e.detail.delay
 
   // })
-  initDistortion(delay)
+  initDistortion(1)
 
   //#endregion
 
