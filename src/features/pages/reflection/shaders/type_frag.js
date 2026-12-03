@@ -173,7 +173,7 @@ void main()
 
   ///
 
-  
+
   float freq = 8.0;
 
   float n = texture2D(
@@ -189,17 +189,7 @@ void main()
 
   noise = noise * 0.5 + 0.5;
 
-  // float noise = n;
-  
-  float swell =
-      0.012 * sin(uv.y * 18.0 + t * 0.35) +
-      0.008 * cos(uv.y * 37.0 + t * 0.55);
-
-  float ripples =
-      0.004 * sin(uv.x * 95.0 + 2. * t * 1.2 + 10. * noise) +
-      0.000 * cos(uv.y * 170.0 - t * 1.7);
-
-  float distortion = (swell + ripples) * mix(0.1, 1.2, noise);
+  float distortion = mix(0.1, 1.2, noise);
   float initDistortion = u_distFactor;
 
 
