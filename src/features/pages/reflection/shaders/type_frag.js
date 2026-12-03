@@ -198,12 +198,12 @@ void main()
 
   vec2 distortionUV = vec2(uv.x, 0.996 * uv.y) + vec2(
     0.005 * sin(u_time) * distortion,
-    0.01 * cos(u_time) * distortion
+    0.008 * cos(u_time) * distortion
   );
 
   vec2 reflectionDistortionUV = vec2(uv.x, 0.996 * uv.y) + vec2(
-    0.01 * sin(u_time) * distortion,
-    0.02 * cos(u_time) * distortion
+    0.016 * sin(u_time) * distortion,
+    0.024 * cos(u_time) * distortion
   );
 
   vec2 initDistortionUV = vec2(uv.x, 0.996 * uv.y) + vec2(
