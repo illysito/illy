@@ -276,7 +276,7 @@ async function world() {
   const heroSection = document.querySelector('.hero__section')
   function initDistortion(delay) {
     gsap.to(UNIFORMS.u_distFactor, {
-      value: 0.48,
+      value: 0.04,
       duration: 1.4,
       delay: delay,
       ease: 'expo.out',
