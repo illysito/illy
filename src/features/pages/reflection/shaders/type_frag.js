@@ -213,13 +213,13 @@ void main()
   vec4 mainTexture = texture2D(u_wood, distortionUV);
   vec4 reflectionTexture = texture2D(u_reflection, distortionUV);
 
-  vec3 color = mix(
-    mainTexture.rgb,
-    reflectionTexture.rgb,
-    reflectionTexture.a * 0.2
-  );
+  // vec3 color = mix(
+  //   mainTexture.rgb,
+  //   reflectionTexture.rgb,
+  //   reflectionTexture.a * 0.2
+  // );
 
-  gl_FragColor = vec4(color, 1.0);
+  gl_FragColor = mainTexture + reflectionTexture;
 }
 `
 export default typeFragment

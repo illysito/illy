@@ -105,7 +105,9 @@ async function world() {
   mainTexture.wrapT = THREE.RepeatWrapping
   perlinTexture.wrapS = THREE.RepeatWrapping
   perlinTexture.wrapT = THREE.RepeatWrapping
-  mainTexture.colorSpace = THREE.SRGBColorSpace // if it's a color image
+  mainTexture.colorSpace = THREE.SRGBColorSpace
+  reflectionTexture.colorSpace = THREE.SRGBColorSpace
+  backgroundTexture.colorSpace = THREE.SRGBColorSpace
 
   //#endregion
   //#region BACKGROUND PLANE
