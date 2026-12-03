@@ -189,7 +189,7 @@ void main()
 
   noise = noise * 0.5 + 0.5;
 
-  float distortion = mix(0.3, 0.9, noise);
+  float distortion = mix(0.3, 0.8, noise);
   float initDistortion = u_distFactor;
 
 
@@ -198,7 +198,7 @@ void main()
 
   vec2 distortionUV = vec2(uv.x, 0.996 * uv.y) + vec2(
     0.01 * sin(u_time) * distortion,
-    0.01 * cos(u_time) * distortion
+    0.02 * cos(u_time) * distortion
   );
 
   vec2 initDistortionUV = vec2(uv.x, 0.996 * uv.y) + vec2(
@@ -214,7 +214,7 @@ void main()
   vec4 reflectionTexture = texture2D(u_reflection, distortionUV);
 
   
-  gl_FragColor = mainTexture;
+  gl_FragColor = reflectionTexture;
 }
 `
 export default typeFragment
