@@ -87,13 +87,13 @@ async function world() {
 
   const mainTexture = textureLoader.load(
     githubToJsDelivr(
-      'https://github.com/illysito/serenada/blob/03752d368a90143e1a06191729469d9104830ff7/textures/Serenada%20Main%20-%20little%20-%204.png'
+      'https://github.com/illysito/serenada/blob/90e9211255af10a4eb21fd06c0ee518ba106f702/textures/tranquilaMain.png'
     )
   )
 
   const reflectionTexture = textureLoader.load(
     githubToJsDelivr(
-      'https://github.com/illysito/serenada/blob/03752d368a90143e1a06191729469d9104830ff7/textures/Serenada%20Reflection%20-%20little.png'
+      'https://github.com/illysito/serenada/blob/90e9211255af10a4eb21fd06c0ee518ba106f702/textures/tranquilaReflection.png'
     )
   )
 
