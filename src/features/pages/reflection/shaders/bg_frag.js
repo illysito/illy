@@ -76,7 +76,7 @@ void main()
   // background.g = color.g + 0.22;
   // background.b = color.b - 0.3;
  
-  background.rgb *= 0.42;
+  // background.rgb *= 0.42;
 
   gl_FragColor = background + 0.092 * random;
 }
