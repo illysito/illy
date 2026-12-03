@@ -6,8 +6,8 @@ precision highp float;
 uniform float u_time;
 uniform float u_seed;
 uniform float u_distFactor; 
-uniform float u_scroll; 
-uniform float u_scrollDistortion;
+// uniform float u_scroll; 
+// uniform float u_scrollDistortion;
 
 uniform float u_mouseX;
 uniform float u_mouseY;
@@ -198,7 +198,7 @@ void main()
       0.004 * sin(uv.x * 95.0 + 2. * t * 1.2 + 10. * noise) +
       0.000 * cos(uv.y * 170.0 - t * 1.7);
 
-  float distortion = (swell + ripples) * mix(0.1, 1.2, noise) * u_scrollDistortion;
+  float distortion = (swell + ripples) * mix(0.1, 1.2, noise);
   float initDistortion = u_distFactor;
 
 
@@ -206,14 +206,14 @@ void main()
 
 
   vec2 distortionUV = vec2(uv.x, 0.996 * uv.y) + vec2(
-      1.8 * distortion + u_scrollDistortion - initDistortion,
+      1.8 * distortion - initDistortion,
       0.001 * sign(sin(uv.x * 25.0 + t * 0.4)) *
       pow(abs(sin(uv.y * 25.0 + t * 0.8)), 4.0) - distortion - initDistortion
   );
 
   vec2 initDistortionUV = vec2(uv.x, 0.996 * uv.y) + vec2(
-    0.2 * initDistortion * u_scrollDistortion,
-    0.001 * sin(uv.x * 25.0 + t * 0.4) * u_scrollDistortion - initDistortion
+    0.2 * initDistortion,
+    0.001 * sin(uv.x * 25.0 + t * 0.4) - initDistortion
   );
 
 

@@ -12,8 +12,8 @@ import vert from '../shaders/vertexShader'
 
 const UNIFORMS = {
   u_distFactor: { value: 2 },
-  u_scroll: { value: 1 },
-  u_scrollDistortion: { value: 10 },
+  // u_scroll: { value: 1 },
+  // u_scrollDistortion: { value: 10 },
 }
 
 function isMobile() {
@@ -166,11 +166,11 @@ async function world() {
       u_mouseX: { value: 0.0 },
       u_mouseY: { value: 0.0 },
       u_distFactor: { value: UNIFORMS.u_distFactor.value },
+      // u_scroll: { value: UNIFORMS.u_scroll.value },
+      // u_scrollDistortion: { value: UNIFORMS.u_scrollDistortion.value },
       u_wood: { value: mainTexture },
       u_reflection: { value: reflectionTexture },
       u_perlin: { value: perlinTexture },
-      u_scroll: { value: UNIFORMS.u_scroll.value },
-      u_scrollDistortion: { value: UNIFORMS.u_scrollDistortion.value },
       u_resolution: {
         value: new THREE.Vector2(canvas.clientWidth, canvas.clientHeight),
       },
@@ -246,91 +246,15 @@ async function world() {
     planeMaterial.uniforms.u_time.value = planeCounter
     backgroundPlaneMaterial.uniforms.u_time.value = planeCounter
     planeMaterial.uniforms.u_distFactor.value = UNIFORMS.u_distFactor.value
-    planeMaterial.uniforms.u_scroll.value = UNIFORMS.u_scroll.value
-    planeMaterial.uniforms.u_scrollDistortion.value =
-      UNIFORMS.u_scrollDistortion.value
-    // console.log('scroll', planeMaterial.uniforms.u_scrollDistortion.value)
-    // planeMaterial.uniforms.u_mouseX.value = currentX
-    // planeMaterial.uniforms.u_mouseY.value = currentY
-    // mouse.style.transform = `translate(${currentX - 12}px, ${currentY - 12}px)`
-    // console.log(currentX, currentY)
-    // if (!isMobile()) {
-    //   plane.rotation.z = Math.PI * Math.cos(0.25 * planeCounter)
-    // }
-
-    // const now = performance.now()
-
-    // if (now - lastTextureChange >= textureInterval) {
-    //   textureIndex = (textureIndex + 1) % 15
-    //   lastTextureChange = now
-
-    //   planeMaterial.uniforms.u_wood.value = changingTextures[textureIndex]
-    // }
+    // planeMaterial.uniforms.u_scroll.value = UNIFORMS.u_scroll.value
+    // planeMaterial.uniforms.u_scrollDistortion.value =
+    //   UNIFORMS.u_scrollDistortion.value
 
     // Render and RAF
     renderer.render(scene, camera)
     requestAnimationFrame(animate)
   }
   animate()
-
-  const heroSection = document.querySelector('.hero__section')
-  function initDistortion(delay) {
-    gsap.to(UNIFORMS.u_distFactor, {
-      value: 0.04,
-      duration: 1.4,
-      delay: delay,
-      ease: 'expo.out',
-    })
-    gsap.to(UNIFORMS.u_scroll, {
-      value: 0,
-      scrollTrigger: {
-        trigger: heroSection,
-        start: 'bottom 80%',
-        end: 'bottom 32%',
-        scrub: 0.5,
-        // markers: true,
-      },
-    })
-    gsap.to(plane.position, {
-      y: 0,
-      duration: 1.4,
-      delay: delay * 1,
-      ease: 'power2.inOut',
-    })
-    gsap.to(UNIFORMS.u_scrollDistortion, {
-      value: 2,
-      duration: 2,
-      delay: delay,
-      ease: 'expo.out',
-      onComplete: () => {
-        gsap.to(UNIFORMS.u_scrollDistortion, {
-          value: 4,
-          scrollTrigger: {
-            trigger: heroSection,
-            start: 'bottom 80%',
-            end: 'bottom 20%',
-            scrub: 1.2,
-            // markers: true,
-          },
-        })
-        gsap.to(plane.position, {
-          y: -18,
-          scrollTrigger: {
-            trigger: heroSection,
-            start: 'bottom 90%',
-            end: 'bottom 20%',
-            scrub: 1.2,
-            // markers: true,
-          },
-        })
-      },
-    })
-  }
-  // window.addEventListener('preloaderIsReady', (e) => {
-  //   const delay = e.detail.delay
-
-  // })
-  initDistortion(1)
 
   //#endregion
 
