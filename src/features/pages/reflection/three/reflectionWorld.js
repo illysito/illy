@@ -326,10 +326,11 @@ async function world() {
       },
     })
   }
-  window.addEventListener('preloaderIsReady', (e) => {
-    const delay = e.detail.delay
-    initDistortion(delay)
-  })
+  // window.addEventListener('preloaderIsReady', (e) => {
+  //   const delay = e.detail.delay
+
+  // })
+  initDistortion(delay)
 
   //#endregion
 

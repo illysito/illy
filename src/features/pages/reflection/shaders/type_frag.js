@@ -129,10 +129,6 @@ float snoise(vec3 v){
 
 
 
-
-
-
-
 float fbm(vec3 p)
 {
   float value = 0.0;
@@ -147,6 +143,13 @@ float fbm(vec3 p)
 
   return value;
 }
+
+
+
+
+
+
+
 
 
 
