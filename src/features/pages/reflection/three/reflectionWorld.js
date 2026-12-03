@@ -298,7 +298,7 @@ async function world() {
       ease: 'power2.inOut',
     })
     gsap.to(UNIFORMS.u_scrollDistortion, {
-      value: 0,
+      value: 2,
       duration: 2,
       delay: delay,
       ease: 'expo.out',
