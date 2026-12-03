@@ -218,24 +218,21 @@ void main()
 
 
   vec4 mainTexture = texture2D(u_wood, initDistortionUV);
-  // vec4 reflectionTexture = texture2D(u_reflection, distortionUV);
-  vec4 reflectionTexture = vec4(0.0,0.0,0.0,0.0);
+  vec4 reflectionTexture = texture2D(u_reflection, distortionUV);
 
   float reflectionAlpha = reflectionTexture.a * 0.4 * noise;
 
-  float finalAlpha = u_scroll * (reflectionAlpha
-      + mainTexture.a * (1.0 - reflectionAlpha));
+  // float finalAlpha = u_scroll * (reflectionAlpha
+  //     + mainTexture.a * (1.0 - reflectionAlpha));
   
-  vec3 finalRGB = (
-      reflectionTexture.rgb * reflectionAlpha
-      + mainTexture.rgb * mainTexture.a * (1.0 - reflectionAlpha)
-  ) / max(finalAlpha, 0.00001);
-
-  finalRGB = mainTexture.rgb;
+  // vec3 finalRGB = (
+  //     reflectionTexture.rgb * reflectionAlpha
+  //     + mainTexture.rgb * mainTexture.a * (1.0 - reflectionAlpha)
+  // ) / max(finalAlpha, 0.00001);
 
   // finalAlpha = 0.0;
   
-  gl_FragColor = vec4(finalRGB, finalAlpha) + 0. * random * u_scroll;
+  gl_FragColor = mainTexture + reflectionTexture;
 }
 `
 export default typeFragment
