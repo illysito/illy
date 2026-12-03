@@ -81,7 +81,7 @@ async function world() {
 
   const backgroundTexture = textureLoader.load(
     githubToJsDelivr(
-      'https://github.com/illysito/serenada/blob/862837ae6c9f6aecce5b17c8c132629272c82c60/textures/Serenada_BG_green.png'
+      'https://github.com/illysito/serenada/blob/03752d368a90143e1a06191729469d9104830ff7/textures/Serenada_BG.jpg'
     )
   )
 
@@ -316,14 +316,14 @@ async function world() {
     //   plane.rotation.z = Math.PI * Math.cos(0.25 * planeCounter)
     // }
 
-    const now = performance.now()
+    // const now = performance.now()
 
-    if (now - lastTextureChange >= textureInterval) {
-      textureIndex = (textureIndex + 1) % 15
-      lastTextureChange = now
+    // if (now - lastTextureChange >= textureInterval) {
+    //   textureIndex = (textureIndex + 1) % 15
+    //   lastTextureChange = now
 
-      planeMaterial.uniforms.u_wood.value = changingTextures[textureIndex]
-    }
+    //   planeMaterial.uniforms.u_wood.value = changingTextures[textureIndex]
+    // }
 
     // Render and RAF
     renderer.render(scene, camera)
