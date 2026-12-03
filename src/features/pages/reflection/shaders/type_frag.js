@@ -174,7 +174,7 @@ void main()
   ///
 
 
-  float freq = 8.0;
+  float freq = 3.0;
 
   float n = texture2D(
       u_perlin,
