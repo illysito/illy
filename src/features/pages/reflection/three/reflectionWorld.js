@@ -85,15 +85,15 @@ async function world() {
     )
   )
 
-  const woodTexture = textureLoader.load(
+  const mainTexture = textureLoader.load(
     githubToJsDelivr(
-      'https://github.com/illysito/serenada/blob/b8906e0509b5649516cc3655561aa8b940f21566/textures/DePedroGLSL-3.png'
+      'https://github.com/illysito/serenada/blob/03752d368a90143e1a06191729469d9104830ff7/textures/Serenada%20Main%20-%20little%20-%204.png'
     )
   )
 
   const reflectionTexture = textureLoader.load(
     githubToJsDelivr(
-      'https://github.com/illysito/serenada/blob/85779725b58f8afb23a14762a094aecd4077e410/textures/SerenadaBIG.png'
+      'https://github.com/illysito/serenada/blob/03752d368a90143e1a06191729469d9104830ff7/textures/Serenada%20Reflection%20-%20little.png'
     )
   )
 
@@ -101,11 +101,11 @@ async function world() {
     'https://cdn.jsdelivr.net/gh/illysito/amorenelaire@0714d117d78e43ca5310ea45c9e93b48ece7e576/textures/perlinSquare.jpg'
   )
 
-  woodTexture.wrapS = THREE.RepeatWrapping
-  woodTexture.wrapT = THREE.RepeatWrapping
+  mainTexture.wrapS = THREE.RepeatWrapping
+  mainTexture.wrapT = THREE.RepeatWrapping
   perlinTexture.wrapS = THREE.RepeatWrapping
   perlinTexture.wrapT = THREE.RepeatWrapping
-  woodTexture.colorSpace = THREE.SRGBColorSpace // if it's a color image
+  mainTexture.colorSpace = THREE.SRGBColorSpace // if it's a color image
 
   //#endregion
   //#region BACKGROUND PLANE
@@ -166,7 +166,7 @@ async function world() {
       u_mouseX: { value: 0.0 },
       u_mouseY: { value: 0.0 },
       u_distFactor: { value: UNIFORMS.u_distFactor.value },
-      u_wood: { value: woodTexture },
+      u_wood: { value: mainTexture },
       u_reflection: { value: reflectionTexture },
       u_perlin: { value: perlinTexture },
       u_scroll: { value: UNIFORMS.u_scroll.value },
