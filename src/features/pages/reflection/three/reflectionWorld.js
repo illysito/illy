@@ -31,7 +31,7 @@ async function world() {
 
   // -------------------------------------------------------------- Setup --------------------------------------------------------------
 
-  const canvas = document.getElementById('three-canvas')
+  const canvas = document.getElementById('reflection-canvas')
   const heroImgContainer = document.querySelector('.hero-img-container')
 
   // Scene
