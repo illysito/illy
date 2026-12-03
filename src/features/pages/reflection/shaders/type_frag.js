@@ -195,8 +195,8 @@ void main()
       0.004 * sin(uv.x * 95.0 + 2. * t * 1.2 + 10. * noise) +
       0.000 * cos(uv.y * 170.0 - t * 1.7);
 
-  float distortion = (swell + ripples) * mix(0.1, 1.2, noise) * u_scrollDistortion;
-  float initDistortion = u_distFactor * distortion;
+  // float distortion = (swell + ripples) * mix(0.1, 1.2, noise) * u_scrollDistortion;
+  float initDistortion = u_distFactor;
 
 
   ///
