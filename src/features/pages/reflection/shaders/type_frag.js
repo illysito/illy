@@ -232,7 +232,7 @@ void main()
 
   // finalAlpha = 0.0;
   
-  gl_FragColor = mainTexture;
+  gl_FragColor = mainTexture + reflectionTexture;
 }
 `
 export default typeFragment
