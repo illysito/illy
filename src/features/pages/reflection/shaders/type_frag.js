@@ -219,7 +219,7 @@ void main()
   vec4 reflectionTexture = texture2D(u_reflection, reflectionDistortionUV);
 
   float a = mainTexture.a;
-  float b = reflectionTexture.a * 0.2 * n;
+  float b = reflectionTexture.a * 0.2 + 0.1 * n;
   
   float alpha = a + b * (1.0 - a);
   
