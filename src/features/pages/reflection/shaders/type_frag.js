@@ -189,7 +189,7 @@ void main()
 
   noise = noise * 0.5 + 0.5;
 
-  float distortion = mix(0.6, 0.8, noise);
+  float distortion = mix(0.3, 0.9, noise);
   float initDistortion = u_distFactor;
 
 
