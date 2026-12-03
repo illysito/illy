@@ -72,9 +72,9 @@ void main()
 
   vec3 color = vec3(1.0, 0.9882, 0.9373);
 
-  background.r = color.r + 0.1;
-  background.g = color.g + 0.22;
-  background.b = color.b - 0.3;
+  // background.r = color.r + 0.1;
+  // background.g = color.g + 0.22;
+  // background.b = color.b - 0.3;
  
   background.rgb *= 0.42;
 
