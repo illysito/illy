@@ -289,6 +289,14 @@ async function runTatreezFunctions() {
   tatreezUI()
 }
 
+async function runReflectionFunctions() {
+  const { default: reflectioWorld } = await import(
+    './features/pages/reflection/three/reflectionWorld'
+  )
+  console.log('only tatreez functions run!')
+  reflectioWorld()()
+}
+
 // async function runCatanFunctions() {
 //   const { default: catanDisplayData } = await import(
 //     './features/pages/catan/catanDisplayData'
@@ -332,7 +340,8 @@ if (
   !document.body.classList.contains('body__i-ching') &&
   !document.body.classList.contains('body__tatreez') &&
   !document.body.classList.contains('body__catan') &&
-  !document.body.classList.contains('body__color')
+  !document.body.classList.contains('body__color') &&
+  !document.body.classList.contains('body__reflection')
 )
   // requestIdleCallback(runGeneralFunctions)
   runGeneralFunctions()
@@ -351,3 +360,5 @@ if (document.body.classList.contains('body__i-ching')) runIChingFunctions()
 if (document.body.classList.contains('body__tatreez')) runTatreezFunctions()
 // if (document.body.classList.contains('body__catan')) runCatanFunctions()
 if (document.body.classList.contains('body__color')) runColorShaderFunctions()
+if (document.body.classList.contains('body__reflection'))
+  runReflectionFunctions()
