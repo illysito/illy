@@ -101,64 +101,6 @@ async function world() {
     'https://cdn.jsdelivr.net/gh/illysito/amorenelaire@0714d117d78e43ca5310ea45c9e93b48ece7e576/textures/perlinSquare.jpg'
   )
 
-  const changingTextureURLs = [
-    // 1
-    githubToJsDelivr(
-      'https://github.com/illysito/MIRA/blob/b8b3f77324995d6aed0c0799f8bb6d1d3dae8072/textures/hero_imgs/Cangreja.webp'
-    ),
-    githubToJsDelivr(
-      'https://github.com/illysito/MIRA/blob/b8b3f77324995d6aed0c0799f8bb6d1d3dae8072/textures/hero_imgs/Claudia.webp'
-    ),
-    githubToJsDelivr(
-      'https://github.com/illysito/MIRA/blob/b8b3f77324995d6aed0c0799f8bb6d1d3dae8072/textures/hero_imgs/Dario.webp'
-    ),
-    githubToJsDelivr(
-      'https://github.com/illysito/MIRA/blob/b8b3f77324995d6aed0c0799f8bb6d1d3dae8072/textures/hero_imgs/Elsa.webp'
-    ),
-    githubToJsDelivr(
-      'https://github.com/illysito/MIRA/blob/b8b3f77324995d6aed0c0799f8bb6d1d3dae8072/textures/hero_imgs/Miriam.webp'
-    ),
-    // 6
-    githubToJsDelivr(
-      'https://github.com/illysito/MIRA/blob/b8b3f77324995d6aed0c0799f8bb6d1d3dae8072/textures/hero_imgs/Odeluwa.webp'
-    ),
-    githubToJsDelivr(
-      'https://github.com/illysito/MIRA/blob/b8b3f77324995d6aed0c0799f8bb6d1d3dae8072/textures/hero_imgs/Patricia.webp'
-    ),
-    // githubToJsDelivr(
-    //   'https://github.com/illysito/MIRA/blob/b8b3f77324995d6aed0c0799f8bb6d1d3dae8072/textures/hero_imgs/DellaDu.webp'
-    // ),
-    githubToJsDelivr(
-      'https://github.com/illysito/MIRA/blob/b8b3f77324995d6aed0c0799f8bb6d1d3dae8072/textures/hero_imgs/Rina.webp'
-    ),
-    githubToJsDelivr(
-      'https://github.com/illysito/MIRA/blob/b8b3f77324995d6aed0c0799f8bb6d1d3dae8072/textures/hero_imgs/Salome%CC%81.webp'
-    ),
-    // 11
-    githubToJsDelivr(
-      'https://github.com/illysito/MIRA/blob/b8b3f77324995d6aed0c0799f8bb6d1d3dae8072/textures/hero_imgs/Sandra.webp'
-    ),
-    githubToJsDelivr(
-      'https://github.com/illysito/MIRA/blob/b8b3f77324995d6aed0c0799f8bb6d1d3dae8072/textures/hero_imgs/Sheila.webp'
-    ),
-    githubToJsDelivr(
-      'https://github.com/illysito/MIRA/blob/b8b3f77324995d6aed0c0799f8bb6d1d3dae8072/textures/hero_imgs/Silvia.webp'
-    ),
-    githubToJsDelivr(
-      'https://github.com/illysito/MIRA/blob/b8b3f77324995d6aed0c0799f8bb6d1d3dae8072/textures/hero_imgs/Teresa.webp'
-    ),
-    githubToJsDelivr(
-      'https://github.com/illysito/MIRA/blob/b8b3f77324995d6aed0c0799f8bb6d1d3dae8072/textures/hero_imgs/Xavi.webp'
-    ),
-    githubToJsDelivr(
-      'https://github.com/illysito/serenada/blob/b8906e0509b5649516cc3655561aa8b940f21566/textures/DePedroGLSL-3.png'
-    ),
-  ]
-
-  const changingTextures = await Promise.all(
-    changingTextureURLs.map((url) => textureLoader.loadAsync(url))
-  )
-
   woodTexture.wrapS = THREE.RepeatWrapping
   woodTexture.wrapT = THREE.RepeatWrapping
   perlinTexture.wrapS = THREE.RepeatWrapping
@@ -286,9 +228,9 @@ async function world() {
   let currentX = 0
   let currentY = 0
 
-  let textureIndex = 0
-  let lastTextureChange = performance.now()
-  const textureInterval = 1200
+  // let textureIndex = 0
+  // let lastTextureChange = performance.now()
+  // const textureInterval = 1200
 
   let lerpFactor = 0.06
 
