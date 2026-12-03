@@ -185,7 +185,7 @@ async function world() {
     backgroundPlaneMaterial
   )
   const plane = new THREE.Mesh(planeGeometry, planeMaterial)
-  let planeScale = 1
+  let planeScale = 1.4
   if (isMobile()) {
     planeScale = 1
   }
