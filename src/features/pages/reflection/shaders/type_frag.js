@@ -214,7 +214,7 @@ void main()
   vec4 reflectionTexture = texture2D(u_reflection, distortionUV);
 
   
-  gl_FragColor = reflectionTexture;
+  gl_FragColor = mainTexture + 0.2 * reflectionTexture;
 }
 `
 export default typeFragment
