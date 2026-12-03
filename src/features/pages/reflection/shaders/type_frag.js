@@ -197,8 +197,8 @@ void main()
 
 
   vec2 distortionUV = vec2(uv.x, 0.996 * uv.y) + vec2(
-0.1 * sin(u_time),
-0.1 * cos(u_time)
+    0.1 * sin(u_time),
+    0.1 * cos(u_time)
   );
 
   vec2 initDistortionUV = vec2(uv.x, 0.996 * uv.y) + vec2(
@@ -210,7 +210,7 @@ void main()
   ///
 
 
-  vec4 mainTexture = texture2D(u_wood, initDistortionUV);
+  vec4 mainTexture = texture2D(u_wood, distortionUV);
   vec4 reflectionTexture = texture2D(u_reflection, distortionUV);
 
   
